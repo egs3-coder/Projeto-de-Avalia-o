@@ -9,6 +9,16 @@ Professor: Luiz Novaes · Novembro de 2026
 | [**Relatório**](Relatorio-Observabilidade-HemoTrack.pdf) | [**Deploy de Redes**](https://youtu.be/kYS4QwTzybc) | [**Slides**](docs/apresentacao/Slides-Apresentacao-HemoTrack.pdf) | [HemoTrack](https://github.com/egs3-coder/HemoTrack) · cópia em [`apps/hemotrack`](apps/hemotrack) |
 | 21 páginas, 24 figuras | vídeo principal: deploy do zero e implementação funcionando | 14 slides no visual do HemoTrack | Spring Boot 3.3.5 · Java 17 · H2 |
 
+## 🔐 Acesso do professor ao Grafana
+
+| 👤 Usuário | 🔑 Senha | 🛡️ Perfil | 🌐 Link |
+|:---:|:---:|:---:|:---:|
+| **`professor`** | **`1234`** | Viewer (somente leitura) | enviado no **Google Classroom** (HTTPS, Cloudflare Tunnel) |
+
+<p align="center"><img src="docs/acesso-grafana.png" alt="Login e senha do Grafana: professor / 1234" width="640"></p>
+
+> Depois do login, o Grafana abre no dashboard **HemoTrack**. Detalhes e roteiro na [seção 6](#6-acesso-remoto-ao-grafana) e na [seção 8](#8-roteiro-de-verificação-no-grafana-passo-a-passo).
+
 Este repositório instrumenta o **HemoTrack**, sistema web de gestão de hemocomponentes do nosso Projeto Integrador, com **métricas** (Actuator → Prometheus), **logs** (Loki) e **traces** (Tempo), tudo visualizado no **Grafana** e orquestrado com um único `docker compose up -d`. O código de negócio do HemoTrack **não foi alterado**: toda a instrumentação foi adicionada.
 
 ### ➕ Vídeos adicionais (opcionais)
@@ -55,7 +65,7 @@ O vídeo principal é o **Deploy de Redes** acima. Os demais são **complementar
 | 0d | *(opcional)* Screencast de Apresentação do Código | [youtube.com/watch?v=rHVz3nn59Ak](https://www.youtube.com/watch?v=rHVz3nn59Ak) |
 | 0e | *(opcional)* Repositório detalhado do projeto interno (HemoTrack) | [github.com/egs3-coder/HemoTrack](https://github.com/egs3-coder/HemoTrack) |
 | 1 | Ler o relatório | [`Relatorio-Observabilidade-HemoTrack.pdf`](Relatorio-Observabilidade-HemoTrack.pdf) (cópia em [`docs/relatorio.pdf`](docs/relatorio.pdf)) |
-| 2 | Entrar no Grafana com o usuário **Viewer** | [Seção 6](#6-acesso-remoto-ao-grafana) |
+| 2 | Entrar no Grafana: usuário **`professor`**, senha **`1234`** (Viewer) | [Seção 6](#6-acesso-remoto-ao-grafana) |
 | 3 | Seguir o roteiro (dashboards, Loki, Tempo, log → trace) | [Seção 8](#8-roteiro-de-verificação-no-grafana-passo-a-passo) |
 | 4 | Conferir o código e a configuração de cada requisito | [Seção 7](#7-mapa-da-avaliação-onde-está-cada-requisito) |
 | 5 | Ver o código de instrumentação do HemoTrack | [`apps/hemotrack/.../observabilidade/`](apps/hemotrack/src/main/java/br/com/hemotrack/observabilidade) |
@@ -161,7 +171,7 @@ public void requisicaoCriada(Requisicao requisicao) {
 |---|---|
 | **URL** | informada na atividade do **Google Classroom** (Cloudflare Tunnel, HTTPS) |
 | **Usuário** | `professor` (papel **Viewer**: só leitura) |
-| **Senha** | informada na atividade do **Google Classroom** (não fica no repositório) |
+| **Senha** | **`1234`** (veja também a imagem [`docs/acesso-grafana.png`](docs/acesso-grafana.png)) |
 | **Período** | **segunda-feira, 23/11/2026, a partir das 19h** (horário de Brasília) |
 
 - Depois do login, o Grafana abre direto no dashboard **HemoTrack**. Os outros estão em **☰ → Dashboards → Projeto Integrador**.
