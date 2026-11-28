@@ -7,15 +7,22 @@ Professor: Luiz Novaes · Novembro de 2026
 | 📄 Relatório (PDF) | 🎬 Deploy de Redes | 🖥️ Slides (PDF) | 🔗 Aplicação do PI |
 |:---:|:---:|:---:|:---:|
 | [**Relatório**](Relatorio-Observabilidade-HemoTrack.pdf) | [**Deploy de Redes**](https://youtu.be/kYS4QwTzybc) | [**Slides**](docs/apresentacao/Slides-Apresentacao-HemoTrack.pdf) | [HemoTrack](https://github.com/egs3-coder/HemoTrack) · cópia em [`apps/hemotrack`](apps/hemotrack) |
-| 21 páginas, 24 figuras | vídeo principal: deploy do zero e implementação funcionando | 14 slides no visual do HemoTrack | Spring Boot 3.3.5 · Java 17 · H2 |
+| 22 páginas, 25 figuras | vídeo principal: deploy do zero e implementação funcionando | 14 slides no visual do HemoTrack | Spring Boot 3.3.5 · Java 17 · H2 |
 
 ## 🔐 Acesso do professor ao Grafana
 
 | 👤 Usuário | 🔑 Senha | 🛡️ Perfil | 🌐 Link |
 |:---:|:---:|:---:|:---:|
-| **`professor`** | **`1234`** | Viewer (somente leitura) | enviado no **Google Classroom** (HTTPS, Cloudflare Tunnel) |
+| **`professor`** | **`1234`** | Viewer (somente leitura) | enviado no **Google Classroom** (HTTPS, Cloudflare Tunnel) ou `http://localhost:3000` |
 
 <p align="center"><img src="docs/acesso-grafana.png" alt="Login e senha do Grafana: professor / 1234" width="640"></p>
+
+> ℹ️ **Por que "local"?** O Grafana não fica num servidor fixo na nuvem: ele roda em contêineres Docker na máquina da equipe (GitHub Codespaces). Há **três formas de acessar**, com o mesmo login em todas:
+> 1. **Pelo link da equipe:** abrir a URL `https://….trycloudflare.com` enviada no Classroom (só funciona com o ambiente da equipe ligado).
+> 2. **Na sua máquina:** `git clone` → `cp .env.example .env` → `docker compose up -d --build` → abrir `http://localhost:3000` (o `.env.example` já vem com a senha `1234` do usuário `professor`).
+> 3. **No GitHub Codespaces:** *Code → Codespaces → Create codespace*, rodar os mesmos comandos e abrir a porta **3000** na aba *PORTS*.
+>
+> Explicação completa na **seção 8.1 do [relatório](Relatorio-Observabilidade-HemoTrack.pdf)**.
 
 > Depois do login, o Grafana abre no dashboard **HemoTrack**. Detalhes e roteiro na [seção 6](#6-acesso-remoto-ao-grafana) e na [seção 8](#8-roteiro-de-verificação-no-grafana-passo-a-passo).
 
