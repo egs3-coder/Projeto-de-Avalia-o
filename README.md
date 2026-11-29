@@ -433,3 +433,4 @@ A música de fundo foi composta por código para este vídeo (sem obras de terce
 | Saulo Eduardo Almeida dos Santos | Backend Developer |
 | Thiago Cardozo da Conceição | Frontend / UI Designer |
 | Eloi de Lima Sousa | Frontend / UI Designer |
+| Aquiles Pereira dos Santos | Frontend / UI Designer |
